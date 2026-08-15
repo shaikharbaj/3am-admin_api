@@ -12,21 +12,7 @@ app.use(helmet());
 
 app.use(
   cors({
-    origin:
-      env.NODE_ENV === 'production'
-        ? (origin, cb) => {
-            if (
-              !origin ||
-              env.ALLOWED_ORIGINS.includes(origin) ||
-              env.ALLOWED_ORIGINS.includes('*')
-            ) {
-              cb(null, true);
-            } else {
-              cb(new Error('CORS not allowed'));
-            }
-          }
-        : '*',
-    credentials: true,
+    origin: '*',
   }),
 );
 
